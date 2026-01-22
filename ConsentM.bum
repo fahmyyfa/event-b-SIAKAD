@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.machineFile org.eventb.core.configuration="org.eventb.core.fwd" version="5">
+    <org.eventb.core.event name="'" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="INITIALISATION">
+        <org.eventb.core.action name="'" org.eventb.core.assignment="openMK ≔ ∅" org.eventb.core.label="act1"/>
+        <org.eventb.core.action name="(" org.eventb.core.assignment="krs ≔ ∅" org.eventb.core.label="act2"/>
+        <org.eventb.core.action name=")" org.eventb.core.assignment="activeMhs ≔ ∅" org.eventb.core.label="act3"/>
+        <org.eventb.core.action name="*" org.eventb.core.assignment="pengampu ≔ ∅" org.eventb.core.label="act4"/>
+    </org.eventb.core.event>
+    <org.eventb.core.seesContext name="(" org.eventb.core.target="ConsentCtx"/>
+    <org.eventb.core.variable name=")" org.eventb.core.identifier="openMK"/>
+    <org.eventb.core.variable name="*" org.eventb.core.identifier="pengampu"/>
+    <org.eventb.core.variable name="+" org.eventb.core.identifier="krs"/>
+    <org.eventb.core.variable name="," org.eventb.core.identifier="activeMhs"/>
+    <org.eventb.core.invariant name="-" org.eventb.core.label="inv1" org.eventb.core.predicate="openMK ⊆ MATKUL"/>
+    <org.eventb.core.invariant name="." org.eventb.core.label="inv2" org.eventb.core.predicate="pengampu ∈ MATKUL → DOSEN"/>
+    <org.eventb.core.invariant name="/" org.eventb.core.label="inv3" org.eventb.core.predicate="krs ∈ MAHASISWA ↔ MATKUL"/>
+    <org.eventb.core.invariant name="0" org.eventb.core.label="inv4" org.eventb.core.predicate="ran(krs) ⊆ openMK"/>
+    <org.eventb.core.invariant name="1" org.eventb.core.label="inv5" org.eventb.core.predicate="activeMhs ⊆ MAHASISWA"/>
+    <org.eventb.core.event name="2" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="OpenMatkul">
+        <org.eventb.core.parameter name="'" org.eventb.core.identifier="mk"/>
+        <org.eventb.core.guard name="(" org.eventb.core.label="grd1" org.eventb.core.predicate="mk ∈ MATKUL"/>
+        <org.eventb.core.guard name=")" org.eventb.core.label="grd2" org.eventb.core.predicate="mk ∉ openMK"/>
+        <org.eventb.core.action name="*" org.eventb.core.assignment="openMK ≔ openMK ∪ {mk}" org.eventb.core.label="act1"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="3" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="AktifkanMhs">
+        <org.eventb.core.parameter name="'" org.eventb.core.identifier="m"/>
+        <org.eventb.core.guard name="(" org.eventb.core.label="grd1" org.eventb.core.predicate="m ∈ MAHASISWA"/>
+        <org.eventb.core.guard name=")" org.eventb.core.label="grd2" org.eventb.core.predicate="m ∉ activeMhs"/>
+        <org.eventb.core.action name="*" org.eventb.core.assignment="activeMhs ≔ activeMhs ∪ {m}" org.eventb.core.label="act1"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="4" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="AmbilMK">
+        <org.eventb.core.parameter name="'" org.eventb.core.identifier="m"/>
+        <org.eventb.core.parameter name="(" org.eventb.core.identifier="mk"/>
+        <org.eventb.core.guard name=")" org.eventb.core.label="grd1" org.eventb.core.predicate="m ∈ MAHASISWA"/>
+        <org.eventb.core.guard name="*" org.eventb.core.label="grd2" org.eventb.core.predicate="mk ∈ MATKUL"/>
+        <org.eventb.core.guard name="+" org.eventb.core.label="grd3" org.eventb.core.predicate="m ∈ activeMhs"/>
+        <org.eventb.core.guard name="," org.eventb.core.label="grd4" org.eventb.core.predicate="mk ∈ openMK"/>
+        <org.eventb.core.guard name="-" org.eventb.core.label="grd5" org.eventb.core.predicate="(m ↦ mk) ∉ krs"/>
+        <org.eventb.core.action name="." org.eventb.core.assignment="krs ≔ krs ∪ {m ↦ mk}" org.eventb.core.label="act1"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="5" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="HapusMK">
+        <org.eventb.core.parameter name="'" org.eventb.core.identifier="m"/>
+        <org.eventb.core.parameter name="(" org.eventb.core.identifier="mk"/>
+        <org.eventb.core.guard name=")" org.eventb.core.label="grd1" org.eventb.core.predicate="m ∈ MAHASISWA"/>
+        <org.eventb.core.guard name="*" org.eventb.core.label="grd2" org.eventb.core.predicate="mk ∈ MATKUL"/>
+        <org.eventb.core.guard name="+" org.eventb.core.label="grd3" org.eventb.core.predicate="(m ↦ mk) ∈ krs"/>
+        <org.eventb.core.action name="," org.eventb.core.assignment="krs ≔ krs ∖ {m ↦ mk}" org.eventb.core.label="act1"/>
+    </org.eventb.core.event>
+</org.eventb.core.machineFile>

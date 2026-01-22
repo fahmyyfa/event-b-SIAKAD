@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.poFile org.eventb.core.poStamp="1">
+    <org.eventb.core.poPredicateSet name="ABSHYP" org.eventb.core.poStamp="1">
+        <org.eventb.core.poIdentifier name="DOSEN" org.eventb.core.type="ℙ(DOSEN)"/>
+        <org.eventb.core.poIdentifier name="MATKUL" org.eventb.core.type="ℙ(MATKUL)"/>
+        <org.eventb.core.poIdentifier name="MAHASISWA" org.eventb.core.type="ℙ(MAHASISWA)"/>
+        <org.eventb.core.poIdentifier name="MAX_SKS" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="sks" org.eventb.core.type="ℙ(MATKUL×ℤ)"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="ALLHYP" org.eventb.core.parentSet="/SIAKAD/ConsentCtx.bpo|org.eventb.core.poFile#ConsentCtx|org.eventb.core.poPredicateSet#ABSHYP" org.eventb.core.poStamp="1">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="sks∈MATKUL → ℕ1" org.eventb.core.source="/SIAKAD/ConsentCtx.buc|org.eventb.core.contextFile#ConsentCtx|org.eventb.core.axiom#,"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="MAX_SKS∈ℕ1" org.eventb.core.source="/SIAKAD/ConsentCtx.buc|org.eventb.core.contextFile#ConsentCtx|org.eventb.core.axiom#-"/>
+    </org.eventb.core.poPredicateSet>
+</org.eventb.core.poFile>

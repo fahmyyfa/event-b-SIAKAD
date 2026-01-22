@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.poFile org.eventb.core.poStamp="2">
+    <org.eventb.core.poPredicateSet name="CTXHYP" org.eventb.core.poStamp="1">
+        <org.eventb.core.poIdentifier name="DOSEN" org.eventb.core.type="ℙ(DOSEN)"/>
+        <org.eventb.core.poIdentifier name="MATKUL" org.eventb.core.type="ℙ(MATKUL)"/>
+        <org.eventb.core.poIdentifier name="MAHASISWA" org.eventb.core.type="ℙ(MAHASISWA)"/>
+        <org.eventb.core.poIdentifier name="MAX_SKS" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="sks" org.eventb.core.type="ℙ(MATKUL×ℤ)"/>
+        <org.eventb.core.poPredicate name="MAHASISWB" org.eventb.core.predicate="sks∈MATKUL → ℕ1" org.eventb.core.source="/SIAKAD/ConsentCtx.buc|org.eventb.core.contextFile#ConsentCtx|org.eventb.core.axiom#,"/>
+        <org.eventb.core.poPredicate name="MAHASISWC" org.eventb.core.predicate="MAX_SKS∈ℕ1" org.eventb.core.source="/SIAKAD/ConsentCtx.buc|org.eventb.core.contextFile#ConsentCtx|org.eventb.core.axiom#-"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="ABSHYP" org.eventb.core.parentSet="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poStamp="1">
+        <org.eventb.core.poIdentifier name="pengampu" org.eventb.core.type="ℙ(MATKUL×DOSEN)"/>
+        <org.eventb.core.poIdentifier name="activeMhs" org.eventb.core.type="ℙ(MAHASISWA)"/>
+        <org.eventb.core.poIdentifier name="openMK" org.eventb.core.type="ℙ(MATKUL)"/>
+        <org.eventb.core.poIdentifier name="krs" org.eventb.core.type="ℙ(MAHASISWA×MATKUL)"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poSequent name="INITIALISATION/inv2/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="2">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#EVTALLHYPConsentCt~"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="(∅ ⦂ ℙ(MATKUL×DOSEN))∈MATKUL → DOSEN" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.invariant#."/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.event#'"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.invariant#."/>
+        <org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poSequent#INITIALISATION\/inv2\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD1"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poSequent name="INITIALISATION/inv4/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="2">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#EVTALLHYPConsentCt~"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="ran(∅ ⦂ ℙ(MAHASISWA×MATKUL))⊆(∅ ⦂ ℙ(MATKUL))" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.invariant#0"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.event#'"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.invariant#0"/>
+        <org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poSequent#INITIALISATION\/inv4\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD3"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTConsentCt~" org.eventb.core.parentSet="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="activeMhs'" org.eventb.core.type="ℙ(MAHASISWA)"/>
+        <org.eventb.core.poIdentifier name="pengampu'" org.eventb.core.type="ℙ(MATKUL×DOSEN)"/>
+        <org.eventb.core.poIdentifier name="openMK'" org.eventb.core.type="ℙ(MATKUL)"/>
+        <org.eventb.core.poIdentifier name="krs'" org.eventb.core.type="ℙ(MAHASISWA×MATKUL)"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPConsentCt~" org.eventb.core.parentSet="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#EVTIDENTConsentCt~" org.eventb.core.poStamp="0"/>
+    <org.eventb.core.poSequent name="OpenMatkul/inv4/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="1">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#EVTALLHYPConsentCu'"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="ran(krs)⊆openMK∪{mk}" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.invariant#0"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.event#2"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.invariant#0"/>
+        <org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poSequent#OpenMatkul\/inv4\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD3"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTConsentCu'" org.eventb.core.parentSet="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="openMK'" org.eventb.core.type="ℙ(MATKUL)"/>
+        <org.eventb.core.poIdentifier name="mk" org.eventb.core.type="MATKUL"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPConsentCu'" org.eventb.core.parentSet="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#EVTIDENTConsentCu'" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="mk∈MATKUL" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.event#2|org.eventb.core.guard#("/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="mk∉openMK" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.event#2|org.eventb.core.guard#)"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTIDENTConsentCu(" org.eventb.core.parentSet="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="activeMhs'" org.eventb.core.type="ℙ(MAHASISWA)"/>
+        <org.eventb.core.poIdentifier name="m" org.eventb.core.type="MAHASISWA"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPConsentCu(" org.eventb.core.parentSet="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#EVTIDENTConsentCu(" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="m∈MAHASISWA" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.event#3|org.eventb.core.guard#("/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="m∉activeMhs" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.event#3|org.eventb.core.guard#)"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poSequent name="AmbilMK/inv4/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="1">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#EVTALLHYPConsentCu)"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="ran(krs∪{m ↦ mk})⊆openMK" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.invariant#0"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.event#4"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.invariant#0"/>
+        <org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poSequent#AmbilMK\/inv4\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD3"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTConsentCu)" org.eventb.core.parentSet="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="krs'" org.eventb.core.type="ℙ(MAHASISWA×MATKUL)"/>
+        <org.eventb.core.poIdentifier name="m" org.eventb.core.type="MAHASISWA"/>
+        <org.eventb.core.poIdentifier name="mk" org.eventb.core.type="MATKUL"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPConsentCu)" org.eventb.core.parentSet="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#EVTIDENTConsentCu)" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="m∈MAHASISWA" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.event#4|org.eventb.core.guard#)"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="mk∈MATKUL" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.event#4|org.eventb.core.guard#*"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="m∈activeMhs" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.event#4|org.eventb.core.guard#+"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="mk∈openMK" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.event#4|org.eventb.core.guard#,"/>
+        <org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="m ↦ mk∉krs" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.event#4|org.eventb.core.guard#-"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poSequent name="HapusMK/inv4/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="1">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#EVTALLHYPConsentCu*"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="ran(krs ∖ {m ↦ mk})⊆openMK" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.invariant#0"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.event#5"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.invariant#0"/>
+        <org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poSequent#HapusMK\/inv4\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD3"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTConsentCu*" org.eventb.core.parentSet="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="krs'" org.eventb.core.type="ℙ(MAHASISWA×MATKUL)"/>
+        <org.eventb.core.poIdentifier name="m" org.eventb.core.type="MAHASISWA"/>
+        <org.eventb.core.poIdentifier name="mk" org.eventb.core.type="MATKUL"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPConsentCu*" org.eventb.core.parentSet="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#EVTIDENTConsentCu*" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="m∈MAHASISWA" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.event#5|org.eventb.core.guard#)"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="mk∈MATKUL" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.event#5|org.eventb.core.guard#*"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="m ↦ mk∈krs" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.event#5|org.eventb.core.guard#+"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="ALLHYP" org.eventb.core.parentSet="/SIAKAD/ConsentM.bpo|org.eventb.core.poFile#ConsentM|org.eventb.core.poPredicateSet#ABSHYP" org.eventb.core.poStamp="1">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="openMK⊆MATKUL" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.invariant#-"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="pengampu∈MATKUL → DOSEN" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.invariant#."/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="krs∈MAHASISWA ↔ MATKUL" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.invariant#\/"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="ran(krs)⊆openMK" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.invariant#0"/>
+        <org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="activeMhs⊆MAHASISWA" org.eventb.core.source="/SIAKAD/ConsentM.bum|org.eventb.core.machineFile#ConsentM|org.eventb.core.invariant#1"/>
+    </org.eventb.core.poPredicateSet>
+</org.eventb.core.poFile>
